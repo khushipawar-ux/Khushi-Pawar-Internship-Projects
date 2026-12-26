@@ -11,6 +11,10 @@ All raw datasets live under `data/raw/` (git-ignored) and are converted into cle
 | `prepare_damage_classification.py` | `car_damage_severity/data1a/` (or `data3a/`) | `damage_binary/` (or `damage_severity/`) | Verifies image integrity, removes exact & perceptual-hash (`pHash`) duplicates **before** splitting, and builds stratified 70/15/15 `train`/`val`/`test` splits. |
 | `build_severity_from_cardd.py` | `cardd/CarDD_release/CarDD_COCO/` | `damage_severity_weak/` | Builds a documented rule-based 3-class (`01-minor`, `02-moderate`, `03-severe`) fallback dataset from CarDD masks if human-labeled `data3a` is unavailable. |
 | `prepare_fraud_data.py` | `fraud/fraud_oracle.csv` | `fraud/` | Builds stratified 70/15/15 splits with **public-only** and **synthetic-extended** variants kept strictly separate. |
+| `augment_yolo_seg.py` | `data/processed/*_yolo/` | `images/train/`, `labels/train/` | Applies flips (swapping left/right part classes for `parts`), brightness jitter, blur, and small rotations. |
+| `train_segmentation.py` | `cardd_yolo` / `carparts_yolo` | `runs/segment/`, `ml/reports/` | Trains `yolov8n-seg` / `yolov8s-seg` (`fliplr=0.0` for parts) and logs overall + per-class mask mAP metrics. |
+| `eval_segmentation.py` | Trained `.pt` weights | `ml/reports/` | Evaluates test split per-class mask mAP, mean/p95 latency, and lowest-confidence failure samples. |
+| `colab_train_segmentation.ipynb` | Colab / Kaggle GPU | `runs/segment/`, `ml/reports/` | End-to-end GPU notebook to train and benchmark both damage and vehicle part segmentation models. |
 | `verify_datasets.py` | `data/processed/` | stdout JSON report | Checks YOLO `data.yaml` + label bounds, verifies zero MD5 overlap across classification splits, and checks fraud split counts/nulls. |
 
 ## Usage

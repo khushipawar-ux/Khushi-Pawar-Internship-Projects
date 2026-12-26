@@ -74,12 +74,12 @@ Run the models inside the FastAPI app at first. Split them into a separate servi
 ### 4.3 Cost estimation (rules, not ML)
 A versioned table keyed by `part × damage type × severity`:
 
-| Column | Meaning |
-|---|---|
-| `action` | repair, repaint or replace |
-| `part_cost` | cost of the part |
-| `labour_hours` | estimated hours |
-| `paint_cost` | paint and material |
+|     Column     |        Meaning             |
+|----------------|----------------------------|
+| `action`       | repair, repaint or replace |
+| `part_cost`    | cost of the part           |
+| `labour_hours` | estimated hours            |
+| `paint_cost`   | paint and material         |
 
 `line cost = part_cost + labour_hours × labour_rate + paint_cost`
 
